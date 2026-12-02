@@ -370,9 +370,9 @@ function bills(ym){
 
 /* ---------- db ---------- */
 /* ---------- local store (works offline) ---------- */
-const LS='vault.v1';
+const LS='vault.v1',DEFAULT_CID='627967451596-bguitmn773daqmd42fur8o29n0lna05p.apps.googleusercontent.com';
 let ST={tx:{},cfg:null,cfgU:{},sync:{}},tok=null,syncing=false,syncState='',syncMsg='',editSeq=0,syncT=null,installEvt=null;
-function loadStore(){try{const j=JSON.parse(localStorage.getItem(LS)||'null');if(j&&j.tx)ST=j}catch{}ST.cfgU=ST.cfgU||{};ST.sync=ST.sync||{};
+function loadStore(){try{const j=JSON.parse(localStorage.getItem(LS)||'null');if(j&&j.tx)ST=j}catch{}ST.cfgU=ST.cfgU||{};ST.sync=ST.sync||{};if(!ST.sync.ok||!ST.sync.cid)ST.sync.cid=DEFAULT_CID;
  try{const t=JSON.parse(localStorage.getItem('vtok')||'null');if(t&&t.exp>Date.now())tok=t}catch{}}
 function persist(){try{localStorage.setItem(LS,JSON.stringify(ST))}catch(e){toast('Could not save on this device: storage is full or blocked')}}
 const byD=(a,b)=>a.d<b.d?-1:a.d>b.d?1:0;
@@ -468,7 +468,7 @@ function syncCards(){const s=ST.sync;return `
   ${installEvt?'<button class="btn" data-act="install">Install The Vault on this device</button>':'<p class="ptxt">iPhone: open in Safari → Share → <b>Add to Home Screen</b>. Android or PC: Chrome/Edge menu → <b>Install app</b>. Once installed it opens without internet.</p>'}</section>`}
 function welcome(){return `<div class="grid welcome">
  <section class="hero"><div class="lbl">Yoh chief! 👋 Welcome to</div><div class="big">The Vault 🔐</div><div class="of">Your money tracker. Works offline and syncs through your own Google Drive.</div></section>
- <section class="card"><h2>☁️ Using The Vault on another device already?</h2><p class="ptxt">Paste your Client ID and connect the same Google account. Everything comes across.</p>${driveForm()}</section>
+ <section class="card"><h2>☁️ Using The Vault on another device already?</h2><p class="ptxt">Tap Connect and sign in with the same Google account. Everything comes across.</p>${driveForm()}</section>
  <section class="card"><h2>💾 Got a backup file?</h2><p class="ptxt">Import the <b>vault-backup.json</b> file Claude gave you, or one you downloaded.</p><label class="btn alt filebtn">Choose backup file<input type="file" accept=".json,application/json" data-file="import" hidden></label></section>
  <section class="card"><h2>🌱 Start fresh</h2><p class="ptxt">Begin with the standard categories and no entries.</p><button class="btn alt" data-act="fresh">Start with an empty vault</button></section></div>`}
 
